@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#091419">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="كيو للتسوق الذكي: محاكاة محلية لرحلة تسوق ذاتية تشمل ربط العربة والصرف والاسترجاع والدفع والتغليف وبوابة الخروج.">
+  <title>كيو | التسوق الذكي</title>
+  <link rel="icon" href="assets/img/logo.webp" type="image/webp">
+  <link rel="apple-touch-icon" href="assets/img/logo.webp">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="assets/js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#station">تخطَّ إلى المحطة الحالية</a>
+
+  <div class="shell">
+    <header class="brand">
+      <img class="brand-logo" src="assets/img/logo.webp" width="512" height="512" alt="شعار كيو">
+      <div class="brand-text">
+        <p class="eyebrow">متجر كيو · محاكاة تشغيلية</p>
+        <h1>كيو للتسوق الذكي</h1>
+        <p class="tagline">تسوّق، غلّف مشترياتك، وغادر عبر بوابة كيو الذكية.</p>
+      </div>
+    </header>
+
+    <main id="app">
+      <nav class="progress" aria-label="مراحل التسوق">
+        <p class="progress-label" id="stepLabel">المرحلة 1 من 8 · الدخول</p>
+        <ol class="steps" id="steps"></ol>
+      </nav>
+
+      <div id="notice" class="notice" role="status" aria-live="polite" aria-atomic="true"></div>
+
+      <section id="station" class="card station" aria-labelledby="stationTitle">
+        <noscript><p>تحتاج المحاكاة إلى تفعيل JavaScript في المتصفح.</p></noscript>
+      </section>
+
+      <section id="summary" class="card summary" aria-label="ملخص السلة والزيارة"></section>
+    </main>
+
+    <section class="operator" aria-label="لوحة المشغل">
+      <details id="operator">
+        <summary>لوحة المشغل: الأجهزة والحدود والمراجعة والسجل</summary>
+        <div id="operatorBody" class="operator-body"></div>
+      </details>
+    </section>
+
+    <section class="docs" aria-label="التوثيق">
+      <details>
+        <summary>التنفيذ الأبسط لمتجر كيو</summary>
+        <div class="docs-body">
+          <p>تطبيق ويب واحد وقاعدة بيانات مركزية للزيارة والسلة والمخزون والدفع، مع رمز QR للزيارة وملصق QR لكل عربة. يقرأ الرمزين الهاتف أو قارئ ثابت، ويكفي قارئ باركود مشترك عند محطات التحقق في النسخة الأولى.</p>
+          <dl class="doc-list">
+            <div><dt>الدخول والعربة</dt><dd>رمز زيارة QR مؤقت وملصق QR ثابت للعربة، مع مرسى واحد بقفل مشترك إذا كان تحرير العربة شرطًا. يبقى NFC خيارًا لقراءة أسرع.</dd></div>
+            <div><dt>الصرف من الرف</dt><dd>بوابة صرف أحادية الاتجاه وحساس مرور على الأصناف التي يلزم ضبطها ماديًا فقط. يُسجّل الصرف بعد تأكيد الحساس. يبقى قارئ العربة مطلوبًا حين تكون القراءة وقت الإدخال شرطًا، وإلا تكفي محطة باركود مشتركة للمطابقة.</dd></div>
+            <div><dt>الاسترجاع</dt><dd>محطة استرجاع مركزية واحدة بقارئ باركود وحاوية أحادية الإدخال. يُخصم الصنف بعد تحقق النظام من السلة وتأكيد وصوله للحاوية.</dd></div>
+            <div><dt>الدفع والتغليف</dt><dd>كاشير ذاتي يحدّث حالة الفاتورة، وطاولة تغليف قريبة يؤكد عليها العميل اكتمال التغليف على الشاشة. لا تحتاج الطاولة إلى حساس أو قارئ مستقل.</dd></div>
+            <div><dt>الخروج والإرجاع</dt><dd>بوابة خروج بقارئ واحد لرمز العربة وحساس عبور. تفتح البوابة بعد تحقق التسوية، ويؤكد الحساس الخروج قبل إقفال الزيارة. عند المرسى تُسجّل الإعادة والمكافأة مرة واحدة.</dd></div>
+          </dl>
+          <p class="muted">الأرفف العادية لا تفرض حدًا ماديًا على السحب، لذلك تبقى بوابة الصرف للأصناف التي يلزم فيها ضبط الكمية ومنع الإرجاع من الرف.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>المكونات والربط المقترح للنموذج المادي</summary>
+        <div class="docs-body">
+          <dl class="doc-list">
+            <div><dt>بوابة الدخول</dt><dd>تسجيل العميل مرة واحدة، ثم إصدار مرجع زيارة وربط بطاقة NFC به. رقم المرجع للتعريف فقط، وتتحقق الخدمة من صلاحية البطاقة والجلسة قبل فتح أي قفل.</dd></div>
+            <div><dt>العربة والمرسى</dt><dd>قارئ NFC ووسم تعريفي للعربة يقرأه الكاشير ومرسى الإرجاع. قفل المرسى يحرر العربة عند الربط، وقفل الحجرة يتيح إخراج الصنف عند محطة الإرجاع. ماسح باركود ثنائي الأبعاد مع حساس مرور عند فتحة الإدخال يطابق كل قراءة مع قطعة خرجت من الرف.</dd></div>
+            <div><dt>رف الصرف</dt><dd>زر لمس، قارئ بطاقة، بوابة خروج أحادية الاتجاه، وحساس مرور. يُصرف صنف واحد لكل تأكيد ناجح ضمن حد الزيارة ومخزون الرف.</dd></div>
+            <div><dt>رف الاسترجاع</dt><dd>قارئ NFC، ماسح باركود، حساس دخول، وبوابة إدخال فقط إلى حاوية منفصلة. يراجع الموظف الصنف قبل إعادته للمخزون المتاح للبيع.</dd></div>
+            <div><dt>الكاشير وفرز العربات</dt><dd>الكاشير يقرأ وسم العربة ويستدعي الفاتورة. عند الإعادة يحدد المرسى مسار العربة بحسب حالتها، وتُوجَّه الحالات العالقة أو الأعطال للمراجعة.</dd></div>
+          </dl>
+          <p>في التنفيذ الفعلي تُربط أوامر الأجهزة بمعرّفات عمليات فريدة وتأكيد حساسات، حتى لا تُحتسب القطعة أو الدفعة مرتين عند إعادة الإرسال.</p>
+          <p class="muted">تعمل هذه النسخة داخل المتصفح ببيانات وأسعار افتراضية، ومسار NFC فيها افتراضي.</p>
+        </div>
+      </details>
+    </section>
+
+    <footer class="site-footer">
+      <p>محاكاة محلية ببيانات افتراضية. لا تُجمع بيانات شخصية ولا تُنفَّذ مدفوعات حقيقية.</p>
+    </footer>
+  </div>
+</body>
+</html>
